@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>💌 Happy Birthday 💌</title>
+
+<style>
+:root{
+  --bg1:#ffe6ef;
+  --bg2:#ffd6e6;
+  --env:#ff6f91;
+  --env-dark:#ff4f7a;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family: system-ui;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+.wrap{width:460px; text-align:center}
+h1{margin-bottom:6px}
+.sub{font-size:14px; opacity:.7}
+
+#open{display:none}
+
+.card{
+  position:relative;
+  aspect-ratio:16/11;
+  margin-top:20px;
+  perspective:1200px; /* biar rotateX lebih cakep */
+}
+
+/* AMPLOP */
+.env{
+  position:absolute;
+  inset:0;
+  cursor:pointer;
+  z-index:5;
+}
+.base{
+  position:absolute;
+  inset:0;
+  background:var(--env);
+  border-radius: 18px 18px 14px 14px;
+}
+.flap{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, var(--env-dark), var(--env));
+  clip-path: ellipse(75% 60% at 50% 0%);
+  transform-origin: top;
+  transition:.8s ease;
+  border-radius: 18px 18px 120px 120px;
+  box-shadow: none;
+  top: -1px;
+  backface-visibility:hidden;
+  transform: rotateX(0deg);
+}
+
+#open:checked + .card .flap{
+  transform:rotateX(180deg);
+}
+
+.seal{
+  position:absolute;
+  left:50%;
+  top:55%;
+  transform:translate(-50%,-50%);
+  background:#ff2e63;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:24px;
+}
+
+/* HEART DEKOR (yang besar) */
+.hearts{
+  position:absolute;
+  top:90px;
+  left:0;
+  right:0;
+  z-index:8;
+  pointer-events:none;
+}
+.heart{
+  position:absolute;
+  bottom:0;
+  right:10%;
+  opacity:0;
+  transition: opacity .4s ease;
+}
+.heart:before,.heart:after{
+  position:absolute;
+  content:'';
+  left:50px;
+  top:0;
+  width:50px;
+  height:80px;
+  background:#d00000;
+  border-radius:50px 50px 0 0;
+  transform:rotate(-45deg);
+  transform-origin:0 100%;
+}
+.heart:after{
+  left:0;
+  transform:rotate(45deg);
+  transform-origin:100% 100%;
+}
+#open:checked + .card .heart{ opacity:1; }
+
+/* HEART TERBANG (FULL LAYAR) */
+.hearts-fly{
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.heart-fly{
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:#ff4d6d;
+  transform: rotate(45deg);
+  animation: flyForward 3.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+.heart-fly::before,
+.heart-fly::after{
+  content:'';
+  position:absolute;
+  width:18px;
+  height:18px;
+  background:inherit;
+  border-radius:50%;
+}
+.heart-fly::before{ top:-9px; left:0; }
+.heart-fly::after{ left:-9px; top:0; }
+
+@keyframes flyForward{
+  0%{
+    transform: translate(-50%, 0) rotate(45deg) scale(0.2);
+    opacity:0;
+  }
+  15%{ opacity:1; }
+  100%{
+    transform:
+      translate(calc(-50% + var(--x)), calc(-70vh + var(--y)))
+      rotate(45deg)
+      scale(var(--s));
+    opacity:0;
+  }
+}
+
+/* SURAT */
+.letters{
+  position:absolute;
+  inset:4%;
+  display:none;
+  z-index:20;
+}
+.letter{
+  position:absolute;
+  inset:0;
+  background:#fff;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 10px 20px rgba(0,0,0,.18);
+  cursor:pointer;
+  transition:.5s;
+}
+.letter.active{
+  z-index:10;
+  transform:none;
+}
+.letter.small{
+  z-index:1;
+  transform:translate(var(--x),var(--y)) rotate(var(--r));
+}
+
+.msg{font-size:14px; line-height:1.5}
+.sig{margin-top:10px;font-weight:600}
+.hint{margin-top:12px;font-size:13px;opacity:.7}
+</style>
+</head>
+
+<body>
+<div class="hearts-fly"></div>
+
+<div class="wrap">
+  <h1>💌 Happy Birthday! 💌</h1>
+  <p class="sub">Klik amplopnya untuk membuka surat</p>
+
+  <input id="open" type="checkbox">
+
+  <div class="card">
+
+    <label class="env" for="open">
+      <div class="base"></div>
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+    </label>
+
+    <div class="letters">
+      <div class="letter active">
+        <h4>Untuk: <span contenteditable="true">Wina Amelia</span> 🎂</h4>
+        <div class="msg">
+          MASYAALLAH BUND.. udah umur 22 🥹🥹🥹<br>
+          ga kerasa juga kita bestian udah 14 tahun 😬😬
+          semoga kita cepet lulus, cepet kerja dan bisa
+          couple an Iphone untuk pertama kalinya 😍😋,
+          nantik nyusul mobil🚘🚘 AAMIIN..
+          doa terbaikk winaaaa...
+          huftt kita dah besar yoh wkwkkw<br>
+          thx u udah nrima gw jd temen elukh selama ini...
+          thx udh percaya sm gw..😆 <br>
+          lovvvvuuuuuuuuuu 🩷🧡💛💚💙🩵💜🩶🤍🤎❤️🖤
+        </div>
+        <div class="sig">—pasy</div>
+      </div>
+
+      <div class="letter small">
+        <h4>U ARE WORTH IT</h4>
+        <div class="msg">
+          jangan mikir u gk worth it yeah...<br>
+          mereka ga kenal kamu aja.. gausa kenal wess
+          ngko rebutan kyk mbe sheryl bien 🤣🤣🤣 <br><br>
+          masio awk e jarang ketemu ak yaqin seh
+          awk e sek ttp nyambung nek ngorbol hehe 😉😌
+        </div>
+        <div class="sig">plis adakan bestie-date🫸🫷</div>
+      </div>
+
+      <!-- FIX: surat 3 rapi (tidak ada div nyasar) -->
+      <div class="letter small">
+        <h4>BALI ? 🧜‍♀️🏄‍♀️🏝️</h4>
+        <div class="msg">
+          KAPAN KITA BERANGKAT ANJAYYYYYY 🤔🫣🫢🤥😐
+          wes menunggu loh 🥲🥲
+          tp gapapa se soalnya aku yo rodok boros titik hehe <br><br>
+          TAPI SUMPAH ... AYO DI AGENDAKAN PLISSSSSSS 👉👈👉👈
+          plis kemana lagi gt yang radak jauh berdua hahahaha
+        </div>
+        <div class="sig">next trip?!?</div>
+      </div>
+
+      <!-- FIX: surat 4 rapi -->
+      <div class="letter small">
+        <h4>U ARE HALF OF MY HEART</h4>
+        <div class="msg">
+          win.. thx udh hidup di dunia ini <br>
+          thx udah jadi orang yang berani ngritik di depan muka gw,
+          terus lu mau punya temen gakjelas kyk gweh, thx udh nrima gw
+          mulai dr crita random kelakukan gajelas apapun itu wess..
+          gak semua orang iso tp awm gelem leee huuuuuu <br>
+          ak berharap awk e iso koncoan sampek mbennnn. trafelling bareng
+          couplean barang mewahh.. gasabar nunggu iku jd nyataaa...
+        </div>
+        <div class="sig">thx a lot winaaaa</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hint">Klik surat untuk ganti. Klik amplop untuk nutup.</div>
+</div>
+
+<script>
+const checkbox = document.getElementById('open');
+const lettersWrap = document.querySelector('.letters');
+const letters = document.querySelectorAll('.letter');
+const heartsFly = document.querySelector('.hearts-fly');
+
+function scatter(){
+  letters.forEach(l=>{
+    if(!l.classList.contains('active')){
+      l.style.setProperty('--x',`${Math.random()*80-40}px`);
+      l.style.setProperty('--y',`${Math.random()*60-20}px`);
+      l.style.setProperty('--r',`${Math.random()*20-10}deg`);
+    }
+  });
+}
+
+// warna per surat (lebih cerah)
+const letterColors = [
+  '#FFFFFF',
+  '#E6D4FF',
+  '#D6ECFF',
+  '#FFD9B3',
+  '#D9F5E1',
+];
+letters.forEach((letter, index) => {
+  const c = letterColors[index % letterColors.length];
+  letter.style.background = c;
+  letter.dataset.color = c;
+});
+
+letters.forEach(l => {
+  l.addEventListener('click', e => {
+    e.stopPropagation();
+    letters.forEach(x => { x.classList.remove('active'); x.classList.add('small'); });
+    l.classList.add('active');
+    l.classList.remove('small');
+    scatter();
+  });
+});
+
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'heart-fly';
+
+  const heartColors = ['#ff4d6d','#ff8fab','#ff6f91','#ffb3c6','#ff3b7a'];
+  heart.style.background = heartColors[Math.floor(Math.random()*heartColors.length)];
+
+  heart.style.left = (Math.random()*100) + 'vw';
+  heart.style.bottom = (-10 + Math.random()*25) + 'vh';
+
+  const spreadX = Math.random() * 1200 - 600;
+  const spreadY = Math.random() * 180 - 60;
+  const scale = (1.6 + Math.random() * 3.2).toFixed(2);
+
+  heart.style.setProperty('--x', spreadX + 'px');
+  heart.style.setProperty('--y', spreadY + 'px');
+  heart.style.setProperty('--s', scale);
+
+  heart.style.animationDuration = (2.6 + Math.random()*1.4) + 's';
+
+  heartsFly.appendChild(heart);
+  setTimeout(()=>heart.remove(), 4500);
+}
+
+checkbox.addEventListener('change',()=>{
+  if(checkbox.checked){
+    lettersWrap.style.display='block';
+    letters.forEach((l,i)=>{
+      l.classList.toggle('active', i===0);
+      l.classList.toggle('small', i!==0);
+    });
+    scatter();
+
+    // BOOM hearts
+    for(let i=0;i<60;i++){
+      setTimeout(createHeart, i*45);
+    }
+  }else{
+    lettersWrap.style.display='none';
+  }
+});
+</script>
+
+</body>
+</html>
